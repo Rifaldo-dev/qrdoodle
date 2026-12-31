@@ -1760,10 +1760,10 @@
       // Fill silhouette lobes/margins with style-matched micro-glyphs
       const step = 20 * scale;
       const gReveal = (state.animMode === 'goresan' && phase > 0) ? Math.min(1, phase / 0.72) : progressLimit;
-      const innerScale = shape === 'love' ? 0.62 : (shape === 'circle' ? 0.67 : 0.74);
+      const innerScale = shape === 'love' ? 0.68 : (shape === 'circle' ? 0.68 : 0.74);
       const innerCx = size * 0.5;
       const innerCy = shape === 'love' ? size * 0.545 : (shape === 'arch' ? size * 0.57 : size * 0.5);
-      const innerHalf = (size * innerScale) * 0.51;
+      const innerHalf = (size * innerScale) * 0.56;
 
       for (let gy = step * 0.7; gy < size - step * 0.5; gy += step) {
         for (let gx = step * 0.7; gx < size - step * 0.5; gx += step) {
@@ -1773,14 +1773,7 @@
 
           // Keep inner QR quiet-zone completely clear of decorative glyphs
           const dx = gx - innerCx, dy = gy - innerCy;
-          if (shape === 'love') {
-            const c45 = Math.SQRT1_2;
-            const rx = dx * c45 + dy * c45;
-            const ry = -dx * c45 + dy * c45;
-            if (Math.abs(rx) < innerHalf && Math.abs(ry) < innerHalf) continue;
-          } else {
-            if (Math.abs(dx) < innerHalf && Math.abs(dy) < innerHalf) continue;
-          }
+          if (Math.abs(dx) < innerHalf && Math.abs(dy) < innerHalf) continue;
 
           const jx = (seededRand(seed + 11) - 0.5) * 4 * scale;
           const jy = (seededRand(seed + 17) - 0.5) * 4 * scale;
@@ -1801,11 +1794,10 @@
 
       targetCtx.save();
       targetCtx.translate(innerCx, innerCy);
-      if (shape === 'love') targetCtx.rotate(-Math.PI / 4);
       // Clean rounded quiet-zone backing card so scanners lock instantaneously
       targetCtx.fillStyle = state.bg;
       targetCtx.beginPath();
-      targetCtx.roundRect(-innerSize / 2, -innerSize / 2, innerSize, innerSize, 14 * scale);
+      targetCtx.roundRect(-innerSize / 2 - 8 * scale, -innerSize / 2 - 8 * scale, innerSize + 16 * scale, innerSize + 16 * scale, 14 * scale);
       targetCtx.fill();
       targetCtx.drawImage(shapeInnerCanvas, -innerSize / 2, -innerSize / 2, innerSize, innerSize);
       targetCtx.restore();
