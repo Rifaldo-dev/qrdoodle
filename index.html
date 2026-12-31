@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRdoodle v2 - Studio QRIS Lukis, 18 Gaya &amp; Animasi</title>
+  <meta name="description" content="Buat QR Code artistik yang tetap 100% bisa dipindai dengan 18 gaya ilustrasi prosedural, 5 animasi kartun lucu, mockup produk, serta ekspor PNG HD, SVG Vektor, dan GIF animasi langsung dari browser." />
+  <meta name="theme-color" content="#f3f1ea" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23faf9f5' font-family='monospace' font-weight='700' font-size='28'%3EKQ%3C/text%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QRdoodle" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="QRdoodle - Studio QRIS Lukis, 18 Gaya &amp; Animasi" />
+  <meta property="og:description" content="Studio QR Code artistik tanpa kotak kaku: 18 gaya visual, 144 ilustrasi prosedural, 5 animasi kartun lucu, dan ekspor PNG, SVG, hingga GIF animasi." />
+  <meta property="og:image" content="./og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pratinjau QRdoodle dengan QR Code &amp; QRIS artistik bergaya ilustrasi dan animasi" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QRdoodle - Studio QRIS Lukis, 18 Gaya &amp; Animasi" />
+  <meta name="twitter:description" content="Studio QR Code artistik 18 gaya visual + 5 animasi kartun lucu, 100% bisa dipindai dan langsung ekspor ke PNG, SVG, atau GIF." />
+  <meta name="twitter:image" content="./og-cover.png" />
+  <meta name="twitter:image:alt" content="Pratinjau QRdoodle dengan QR Code &amp; QRIS artistik bergaya ilustrasi dan animasi" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-booting">
+
+  <header class="top-rail">
+    <div class="brand-stamp">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="2.5" width="6" height="6" rx="1.2"/>
+          <rect x="11.5" y="2.5" width="6" height="6" rx="1.2"/>
+          <rect x="2.5" y="11.5" width="6" height="6" rx="1.2"/>
+          <path d="M12 12h2v2h-2zM16 12h1.5M12 16.5h5.5M16 14.5v2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="brand-name">QR<span class="brand-slash">doodle</span></span>
+      <span class="brand-v2-pill">v2</span>
+      <span class="brand-meta" id="matrixReadout">25x25 · ECC-H</span>
+    </div>
+
+    <div class="style-trigger-group">
+      <button type="button" id="btnPrevStyle" class="style-step-btn" title="Gaya Sebelumnya" aria-label="Gaya Sebelumnya">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" id="btnOpenGallery" class="style-open-btn" title="Buka Galeri 18 Gaya Visual">
+        <span id="navInkDot" class="nav-ink-dot" aria-hidden="true"></span>
+        <span id="activeStyleName">Doodle Sketch</span>
+        <span class="style-count-pill">18 Gaya
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </button>
+      <button type="button" id="btnNextStyle" class="style-step-btn" title="Gaya Berikutnya" aria-label="Gaya Berikutnya">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="rail-right">
+      <button type="button" id="btnNavQris" class="nav-qris-btn" title="Desain QRIS dari gambar atau string">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>
+        <span class="nav-qris-label">QRIS</span>
+      </button>
+      <div id="scanLedBadge" class="led-badge">
+        <span class="led-dot"></span>
+        <span id="scanLedText">SCAN OK</span>
+      </div>
+      <button type="button" id="btnAutoFix" class="dock-pill" style="display:none; border-color:var(--accent); color:var(--accent);">Auto-Fix</button>
+      <button type="button" id="btnOpenExport" class="primary-export-trigger" title="Ekspor GIF, PNG HD, SVG, atau Kartu OG">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Ekspor</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workbench">
+
+    <aside class="left-tool-rail" aria-label="Alat Kanvas">
+      <button type="button" id="btnShuffle" class="rail-tool accent-key" title="Acak Komposisi (Spasi)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+        <span>Acak</span>
+      </button>
+      <button type="button" id="btnBackShuffle" class="rail-tool" disabled title="Undo Komposisi (Z)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+        <span>Undo</span>
+      </button>
+      <button type="button" id="btnReplay" class="rail-tool" title="Putar Ulang Sketsa (R)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Replay</span>
+      </button>
+
+      <div class="rail-sep"></div>
+
+      <button type="button" data-tool="select" class="rail-tool tool-mode active" title="Geser Elemen (V)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 7.07 17 2.51-7.39L21 11.07z"/></svg>
+        <span>Geser</span>
+      </button>
+      <button type="button" data-tool="draw" class="rail-tool tool-mode" title="Kuas Bebas (B)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+        <span>Kuas</span>
+      </button>
+
+      <div class="rail-sep"></div>
+
+      <button type="button" data-view="canvas" class="rail-tool view-btn active" title="Kanvas Asli">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        <span>Kanvas</span>
+      </button>
+      <button type="button" data-view="cup" class="rail-tool view-btn" title="Mockup Gelas Kopi">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+        <span>Gelas</span>
+      </button>
+      <button type="button" data-view="card" class="rail-tool view-btn" title="Mockup Kartu Nama">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Kartu</span>
+      </button>
+      <button type="button" data-view="standee" class="rail-tool view-btn" title="Mockup Standee Kasir">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="16" rx="2"/><path d="M3 21h18"/></svg>
+        <span>Kasir</span>
+      </button>
+    </aside>
+
+    <section class="drafting-mat">
+      <div class="print-frame-wrap">
+        <span class="crop-mark cm-tl"></span>
+        <span class="crop-mark cm-tr"></span>
+        <span class="crop-mark cm-bl"></span>
+        <span class="crop-mark cm-br"></span>
+        <div class="artboard-card" id="artboardCard">
+          <div class="skeleton-overlay" id="skeletonOverlay" aria-live="polite">
+            <div class="skeleton-qr">
+              <div class="skel-finder"><div class="skel-finder-in skel-shimmer"></div></div>
+              <div class="skel-blob skel-shimmer"></div>
+              <div class="skel-finder"><div class="skel-finder-in skel-shimmer"></div></div>
+              <div class="skel-bar-mid skel-shimmer"></div>
+              <div class="skel-finder"><div class="skel-finder-in skel-shimmer"></div></div>
+              <div class="skel-blob skel-shimmer"></div>
+              <div class="skel-blob skel-shimmer"></div>
+            </div>
+            <span id="skeletonCaption" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink-muted); letter-spacing:0.02em;">Menyiapkan Kanvas...</span>
+          </div>
+          <canvas id="qrCanvas" width="600" height="600"></canvas>
+        </div>
+      </div>
+
+      <div class="bottom-dock">
+        <div class="dock-group" id="inkChipGroup">
+          <span class="dock-label">Tinta</span>
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-group" id="animDockGroup">
+          <span class="dock-label">Gerak</span>
+          <button type="button" data-anim="goresan" class="dock-pill active" title="Digambar bertahap dari sketsa pensil ke tinta final">Goresan</button>
+          <button type="button" data-anim="kenyal" class="dock-pill" title="Mochi membal &amp; melar lucu">Kenyal</button>
+          <button type="button" data-anim="joget" class="dock-pill" title="Goyang kanan-kiri ikut irama">Joget</button>
+          <button type="button" data-anim="letup" class="dock-pill" title="Muncul meletup elastis satu per satu">Letup</button>
+          <button type="button" data-anim="melayang" class="dock-pill" title="Melayang lembut bertabur bintang">Melayang</button>
+          <button type="button" data-anim="komik" class="dock-pill" title="Gaya kartun stop-motion hidup">Komik</button>
+          <button type="button" data-anim="none" class="dock-pill" title="Mode statis">Diam</button>
+        </div>
+      </div>
+
+      <div class="kbd-hint">
+        <span><kbd>Spasi</kbd> Acak</span>
+        <span><kbd>G</kbd> Galeri 18 Gaya</span>
+        <span><kbd>R</kbd> Replay</span>
+        <span><kbd>B</kbd> Kuas</span>
+      </div>
+    </section>
+
+    <aside class="right-inspector">
+
+      <div class="insp-section">
+        <div class="insp-header">
+          <span>Muatan QR</span>
+          <button type="button" id="btnStressTest" class="tiny-link">uji 4 kondisi</button>
+        </div>
+        <div class="seg-row" id="presetGroup">
+          <button type="button" data-preset="url" class="seg-btn active">URL</button>
+          <button type="button" data-preset="wifi" class="seg-btn">WiFi</button>
+          <button type="button" data-preset="wa" class="seg-btn">WA</button>
+          <button type="button" data-preset="text" class="seg-btn">Teks</button>
+          <button type="button" data-preset="qris" class="seg-btn">QRIS</button>
+        </div>
+        <div id="qrisBox" class="qris-box">
+          <input id="inputQrisFile" type="file" accept="image/*" hidden />
+          <div id="qrisDropzone" class="qris-dropzone" role="button" tabindex="0" aria-label="Unggah gambar QRIS">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span class="qris-drop-title">Unggah Gambar QRIS</span>
+            <span class="qris-drop-sub">PNG / JPG / foto kasir · 100% lokal di browser</span>
+          </div>
+          <div id="qrisSkeletonCard" class="qris-skel-card" style="display:none;" aria-live="polite">
+            <div class="qris-skel-line-lg skel-shimmer"></div>
+            <div class="qris-skel-line-sm skel-shimmer"></div>
+          </div>
+          <div id="qrisMetaCard" class="qris-meta-card" style="display:none;">
+            <div id="qrisMerchantName" class="qris-merchant-name">Merchant QRIS</div>
+            <div id="qrisMerchantSub" class="qris-merchant-sub">EMVCo valid · siap didesain</div>
+          </div>
+          <button type="button" id="btnStartPaintQris" class="qris-paint-cta">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>
+            <span>Lukis Sendiri QRIS Ini</span>
+          </button>
+          <div class="qris-actions-row">
+            <span>atau tempel string QRIS:</span>
+            <button type="button" id="btnDemoQris" class="tiny-link">pakai contoh QRIS</button>
+          </div>
+        </div>
+        <input id="inputPrimary" class="arch-input" type="text" value="https://example.com" placeholder="Masukkan tautan..." />
+        <input id="inputSecondary" class="arch-input" type="text" value="ngopisantai2026" placeholder="Kata sandi / pesan" style="display:none;" />
+        <div>
+          <div class="insp-header" style="margin-bottom:5px;">
+            <span>Label Tengah</span>
+            <button type="button" id="btnClearBanner" class="tiny-link">kosongkan</button>
+          </div>
+          <input id="inputBannerText" class="arch-input" type="text" value="qrdoodle" maxlength="18" placeholder="Opsional (nama brand)" />
+        </div>
+      </div>
+
+      <div class="insp-section" style="flex:1;">
+        <button type="button" id="btnSidebarGallery" class="quick-gallery-btn">
+          <span>Jelajahi 18 Gaya Visual</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent);">Buka Galeri →</span>
+        </button>
+
+        <div class="insp-header" style="margin-top:4px;">
+          <span id="elemLibraryTitle">Elemen Doodle Sketch</span>
+          <button type="button" id="btnClearStickers" class="tiny-link">hapus semua</button>
+        </div>
+
+        <div id="brushBox" class="brush-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:800; color:var(--accent);">Studio Lukis QRIS v2</span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="btnUndoStroke" class="tiny-link">undo</button>
+              <button type="button" id="btnRedoStroke" class="tiny-link">redo</button>
+              <button type="button" id="btnClearStrokes" class="tiny-link">reset</button>
+            </div>
+          </div>
+
+          <div class="paint-tool-grid" id="paintTypeGroup">
+            <button type="button" data-brush="pen" class="paint-type-btn active">Pena</button>
+            <button type="button" data-brush="marker" class="paint-type-btn">Spidol</button>
+            <button type="button" data-brush="acrylic" class="paint-type-btn">Akrilik</button>
+            <button type="button" data-brush="spray" class="paint-type-btn">Semprot</button>
+            <button type="button" data-brush="eraser" class="paint-type-btn">Hapus</button>
+          </div>
+
+          <div class="paint-palette-row" id="paintPaletteRow">
+            <button type="button" class="paint-swatch active" data-pcolor="#e13b27" style="background:#e13b27;" title="Merah Vermilion"></button>
+            <button type="button" class="paint-swatch" data-pcolor="#1439a8" style="background:#1439a8;" title="Biru Kobalt"></button>
+            <button type="button" class="paint-swatch" data-pcolor="#f59e0b" style="background:#f59e0b;" title="Kuning Emas"></button>
+            <button type="button" class="paint-swatch" data-pcolor="#10b981" style="background:#10b981;" title="Hijau Zamrud"></button>
+            <button type="button" class="paint-swatch" data-pcolor="#ec4899" style="background:#ec4899;" title="Pink Cerah"></button>
+            <button type="button" class="paint-swatch" data-pcolor="#8b5cf6" style="background:#8b5cf6;" title="Ungu Lavender"></button>
+            <button type="button" class="paint-swatch" data-pcolor="#06b6d4" style="background:#06b6d4;" title="Biru Langit"></button>
+            <button type="button" class="paint-swatch" data-pcolor="#1c1917" style="background:#1c1917;" title="Tinta Hitam"></button>
+            <button type="button" class="paint-swatch" data-pcolor="#fde68a" style="background:#fde68a;" title="Krem Pastel"></button>
+            <input type="color" id="inputPaintColor" class="paint-custom-color" value="#e13b27" title="Pilih warna bebas" />
+          </div>
+
+          <div class="paint-layer-row" id="paintLayerGroup">
+            <button type="button" data-layer="under" class="paint-layer-btn active" title="Cat berada di belakang titik QRIS agar scan tetap aman">Belakang QR (Aman)</button>
+            <button type="button" data-layer="over" class="paint-layer-btn" title="Cat berada di depan QRIS untuk aksen artistik">Depan QR</button>
+          </div>
+
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span style="min-width:44px;">Tebal</span>
+            <input id="rangeBrushSize" type="range" min="2" max="36" value="10" style="flex:1;" />
+            <span id="valBrushSize" style="min-width:30px; text-align:right;">10px</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span style="min-width:44px;">Opasitas</span>
+            <input id="rangeBrushAlpha" type="range" min="20" max="100" value="85" style="flex:1;" />
+            <span id="valBrushAlpha" style="min-width:30px; text-align:right;">85%</span>
+          </label>
+
+          <div class="paint-toggle-row">
+            <label><input type="checkbox" id="chkPaintSafeGuard" checked /> Tenun modul &amp; sudut QRIS</label>
+            <button type="button" id="btnCanvasBlankPaint" class="tiny-link">kanvas polos</button>
+          </div>
+        </div>
+
+        <div id="stickerCatalog" class="elem-grid">
+          <div class="elem-skel-tile"><div class="elem-skel-ico skel-shimmer"></div><div class="elem-skel-txt skel-shimmer"></div></div>
+          <div class="elem-skel-tile"><div class="elem-skel-ico skel-shimmer"></div><div class="elem-skel-txt skel-shimmer"></div></div>
+          <div class="elem-skel-tile"><div class="elem-skel-ico skel-shimmer"></div><div class="elem-skel-txt skel-shimmer"></div></div>
+          <div class="elem-skel-tile"><div class="elem-skel-ico skel-shimmer"></div><div class="elem-skel-txt skel-shimmer"></div></div>
+          <div class="elem-skel-tile"><div class="elem-skel-ico skel-shimmer"></div><div class="elem-skel-txt skel-shimmer"></div></div>
+          <div class="elem-skel-tile"><div class="elem-skel-ico skel-shimmer"></div><div class="elem-skel-txt skel-shimmer"></div></div>
+          <div class="elem-skel-tile"><div class="elem-skel-ico skel-shimmer"></div><div class="elem-skel-txt skel-shimmer"></div></div>
+          <div class="elem-skel-tile"><div class="elem-skel-ico skel-shimmer"></div><div class="elem-skel-txt skel-shimmer"></div></div>
+        </div>
+
+        <div id="selectedBox" class="selected-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span id="selectedName">Elemen Terpilih</span>
+            <button type="button" id="btnDeleteSticker" class="tiny-link">hapus</button>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span style="width:42px;">Skala</span>
+            <input id="rangeStickerSize" type="range" min="40" max="126" value="88" style="flex:1;" />
+          </label>
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span style="width:42px;">Putar</span>
+            <input id="rangeStickerRot" type="range" min="-45" max="45" value="0" style="flex:1;" />
+          </label>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="galleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="galleryModalTitle">Galeri 18 Gaya Artistik QRdoodle</h2>
+        <button type="button" id="btnCloseGallery" class="modal-close" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="cat-bar" id="galleryCatBar">
+          <button type="button" data-cat="all" class="dock-pill active">Semua (18)</button>
+          <button type="button" data-cat="ilustrasi" class="dock-pill">Ilustrasi &amp; Lucu</button>
+          <button type="button" data-cat="retro" class="dock-pill">Retro, Pop &amp; Game</button>
+          <button type="button" data-cat="budaya" class="dock-pill">Budaya &amp; Vintage</button>
+          <button type="button" data-cat="teknis" class="dock-pill">Neon &amp; Kosmik</button>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-sheet" style="max-width:560px;">
+      <div class="modal-head">
+        <h2 id="exportModalTitle">Ekspor Hasil Karya</h2>
+        <button type="button" id="btnCloseExport" class="modal-close" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-grid">
+          <button type="button" id="btnExportGif" class="export-option highlight">
+            <strong>GIF Animasi</strong>
+            <span>Loop 20 frame mulus untuk medsos &amp; overlay</span>
+          </button>
+          <button type="button" id="btnExportPng" class="export-option">
+            <strong>PNG HD</strong>
+            <span>Resolusi tajam 1080x1080 px siap bagikan</span>
+          </button>
+          <button type="button" id="btnExportSvg" class="export-option">
+            <strong>SVG Vektor</strong>
+            <span>Skala bebas pecah untuk cetak stiker &amp; menu</span>
+          </button>
+          <button type="button" id="btnExportOg" class="export-option">
+            <strong>Kartu OG (1200x630)</strong>
+            <span>Unduh og-cover.png siap unggah untuk Open Graph</span>
+          </button>
+          <button type="button" id="btnExportVideo" class="export-option highlight" style="grid-column: 1 / -1;">
+            <strong>Video Animasi Goresan (HD)</strong>
+            <span>Rekam proses menggambar 30fps ke file video (.webm / .mp4) siap unggah Reels &amp; Story</span>
+          </button>
+        </div>
+        <div id="gifProgressWrap" class="gif-meter">
+          <div style="display:flex; justify-content:space-between;">
+            <span id="gifProgressLabel">Merender frame GIF...</span>
+            <span id="gifProgressPct">0%</span>
+          </div>
+          <div class="gif-track"><div id="gifProgressBar" class="gif-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Berhasil!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
