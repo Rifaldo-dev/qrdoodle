@@ -1949,11 +1949,13 @@
       badge.classList.remove('checking');
       if (audit.passed) {
         badge.classList.remove('warn');
+        badge.style.display = '';
         txt.textContent = `${audit.score}/4 SCAN OK`;
         fixBtn.style.display = 'none';
       } else {
         badge.classList.add('warn');
-        txt.textContent = `${audit.score}/4 PERLU FIX`;
+        txt.textContent = '';
+        badge.style.display = 'none';
         fixBtn.style.display = 'inline-block';
       }
       if (stressMode) {
