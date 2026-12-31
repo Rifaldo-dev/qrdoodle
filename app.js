@@ -990,21 +990,13 @@ class PureGifEncoder {
       const hasBanner = state.bannerText.trim().length > 0;
       const slots = hasBanner
         ? [
-            { x: 246, y: 116, size: 72 },
-            { x: 356, y: 116, size: 72 },
-            { x: 118, y: 350, size: 72 },
-            { x: 266, y: 358, size: 74 },
-            { x: 248, y: 484, size: 72 },
-            { x: 480, y: 350, size: 70 }
+            { x: 248, y: 120, size: 46 },
+            { x: 472, y: 290, size: 44 }
           ]
         : [
-            { x: 246, y: 116, size: 74 },
-            { x: 356, y: 116, size: 74 },
-            { x: 120, y: 256, size: 74 },
-            { x: 298, y: 268, size: 76 },
-            { x: 476, y: 256, size: 72 },
-            { x: 124, y: 368, size: 72 },
-            { x: 250, y: 480, size: 74 }
+            { x: 248, y: 120, size: 46 },
+            { x: 472, y: 290, size: 44 },
+            { x: 252, y: 478, size: 46 }
           ];
 
       const uprightStyles = new Set(['pixel', 'blueprint', 'ukiyoe', 'vintage']);
@@ -1105,7 +1097,7 @@ class PureGifEncoder {
     function renderQrToContext(targetCtx, size, phase = 0, includeSelectionUI = false, progressLimit = 1.0) {
       if (!state.qrMatrix) rebuildQrMatrix();
       const n = state.qrCount, mat = state.qrMatrix;
-      const scale = size / 600, margin = 42 * scale, qrSize = size - margin * 2, cell = qrSize / n;
+      const scale = size / 600, margin = 54 * scale, qrSize = size - margin * 2, cell = qrSize / n;
 
       targetCtx.save();
       targetCtx.fillStyle = state.bg;
@@ -1278,14 +1270,16 @@ class PureGifEncoder {
       };
 
       const hasBanner = state.bannerText.trim().length > 0;
-      const bannerH = hasBanner ? size * 0.112 : 0;
-      const bannerCenterY = size * 0.43;
+      const bannerH = hasBanner ? size * 0.086 : 0;
+      const bannerW = hasBanner ? Math.min(qrSize * 0.44, Math.max(size * 0.24, state.bannerText.trim().length * 16 * scale + 28 * scale)) : 0;
+      const bannerLeft = (size - bannerW) / 2, bannerRight = (size + bannerW) / 2;
+      const bannerCenterY = size * 0.5;
       const bannerTop = bannerCenterY - bannerH / 2, bannerBot = bannerCenterY + bannerH / 2;
-      const inBannerBand = (py) => hasBanner && py > (bannerTop - cell * 0.25) && py < (bannerBot + cell * 0.25);
+      const inBannerBand = (px, py) => hasBanner && px > (bannerLeft - cell * 0.2) && px < (bannerRight + cell * 0.2) && py > (bannerTop - cell * 0.2) && py < (bannerBot + cell * 0.2);
 
       const coveredBySticker = Array.from({ length: n }, () => Array(n).fill(null));
       for (const st of state.stickers) {
-        const sx = st.x * scale, sy = st.y * scale, rad = st.size * 0.52 * scale;
+        const sx = st.x * scale, sy = st.y * scale, rad = st.size * 0.44 * scale;
         for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
           if (isFinderZone(r, c, n) || isAlignmentZone(r, c, n)) continue;
           const cx = margin + (c + 0.5) * cell, cy = margin + (r + 0.5) * cell;
@@ -1374,7 +1368,7 @@ class PureGifEncoder {
       const isFreeDark = (r, c) =>
         r >= 0 && r < n && c >= 0 && c < n && mat[r][c] && !visited[r][c] &&
         !isFinderZone(r, c, n) && !isAlignmentZone(r, c, n) && !coveredBySticker[r][c] &&
-        !inBannerBand(margin + (r + 0.5) * cell);
+        !inBannerBand(margin + (c + 0.5) * cell, margin + (r + 0.5) * cell);
 
       const lineConnectStyles = new Set(['doodle', 'kawaii', 'cafe', 'blueprint', 'botanical', 'cosmic', 'outdoor', 'lofi']);
       const totalCells = n * n;
@@ -1544,7 +1538,7 @@ class PureGifEncoder {
         for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
           if (isFinderZone(r, c, n) || isAlignmentZone(r, c, n) || coveredBySticker[r][c]) continue;
           const cx = margin + (c + 0.5) * cell, cy = margin + (r + 0.5) * cell;
-          if (inBannerBand(cy)) continue;
+          if (inBannerBand(cx, cy)) continue;
           let touched = false;
           for (let si = 0; si < overStrokes.length && !touched; si++) {
             const st = overStrokes[si];
@@ -1584,7 +1578,7 @@ class PureGifEncoder {
 
       if (hasBanner && (isGoresanActive ? gT >= 0.35 : (anim === 'letup' ? phase >= 0.15 : true))) {
         targetCtx.fillStyle = state.bg;
-        targetCtx.beginPath(); targetCtx.roundRect(margin + 6 * scale, bannerTop, qrSize - 12 * scale, bannerH, 16 * scale); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.roundRect(bannerLeft, bannerTop, bannerW, bannerH, 14 * scale); targetCtx.fill();
 
         let fontFamily = "'Caveat', cursive";
         if (['pop', 'batik', 'ukiyoe', 'y2k', 'street', 'manga', 'vintage'].includes(state.artStyle)) fontFamily = "'Space Grotesk', sans-serif";
@@ -1594,7 +1588,7 @@ class PureGifEncoder {
         targetCtx.font = `700 ${fontSize}px ${fontFamily}`;
         targetCtx.fillStyle = state.ink; targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'middle';
 
-        const maxW = qrSize - 28 * scale;
+        const maxW = bannerW - 18 * scale;
         const measured = targetCtx.measureText(state.bannerText).width;
         const finalSize = measured > maxW ? fontSize * (maxW / measured) : fontSize;
         targetCtx.font = `700 ${finalSize}px ${fontFamily}`;
