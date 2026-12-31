@@ -1,4 +1,7 @@
-class PureGifEncoder {
+// =========================================================================
+    // 1. PURE JS LZW GIF89a ENCODER (Sandbox-Safe, Zero Worker)
+    // =========================================================================
+    class PureGifEncoder {
       constructor(width, height) {
         this.width = width; this.height = height;
         this.bytes = []; this.palette = []; this.paletteMap = new Map();
@@ -104,6 +107,9 @@ class PureGifEncoder {
       finish() { this.writeByte(0x3b); return new Blob([new Uint8Array(this.bytes)], { type: 'image/gif' }); }
     }
 
+    // =========================================================================
+    // 2. SELF-CONTAINED ISO/IEC 18004 QR ENCODER (ECC Level H, V2-V10)
+    // =========================================================================
     const PureQR = (() => {
       const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
       let v = 1;
@@ -242,6 +248,9 @@ class PureGifEncoder {
       return { encode };
     })();
 
+    // =========================================================================
+    // 3. 10 DISTINCT ART WORLDS + 8 SIGNATURE PRINT PALETTES
+    // =========================================================================
     const INK_CHIPS = [
       { id: 'cobalt', name: 'Cobalt Print', ink: '#1439a8', accent: '#3b82f6', bg: '#ffffff' },
       { id: 'sakura', name: 'Kawaii Berry', ink: '#9d174d', accent: '#f472b6', bg: '#fff5f8' },
@@ -367,6 +376,7 @@ class PureGifEncoder {
       px_crown: ['0000000', '1001001', '1101011', '1111111', '1111111', '0111110', '0000000']
     };
 
+    // Procedural Canvas 2D Vector Renderer for ALL 10 Art Worlds!
     function drawThemedIllustration(ctx, type, x, y, size, rotDeg, ink, bg, accent) {
       ctx.save();
       ctx.translate(x, y);
@@ -387,6 +397,7 @@ class PureGifEncoder {
       ctx.fillStyle = bg; ctx.strokeStyle = ink; ctx.lineWidth = 4.2;
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 
+      // --- DOODLE ---
       if (type === 'cookie') {
         ctx.beginPath(); ctx.arc(0, 0, 26, -Math.PI * 0.28, Math.PI * 1.38);
         ctx.quadraticCurveTo(-8, -12, -12, -23); ctx.quadraticCurveTo(4, -26, 17, -20); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -421,6 +432,7 @@ class PureGifEncoder {
         ctx.lineTo(17, 22); ctx.lineTo(8, 15); ctx.lineTo(0, 22); ctx.lineTo(-8, 15); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(-5, -4, 3, 0, Math.PI * 2); ctx.arc(5, -4, 3, 0, Math.PI * 2); ctx.fill();
 
+      // --- NEW! KAFE & KULINER ---
       } else if (type.startsWith('cf_')) {
         if (type === 'cf_croissant') {
           ctx.beginPath(); ctx.moveTo(-24, 10); ctx.quadraticCurveTo(-20, -18, 0, -18);
@@ -444,12 +456,13 @@ class PureGifEncoder {
           ctx.beginPath(); ctx.arc(0, -4, 16, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, -21, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         } else {
-
+          // Teapot / Waffle
           ctx.beginPath(); ctx.roundRect(-18, -14, 36, 32, 10); ctx.fill(); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(-12, -4); ctx.lineTo(12, -4); ctx.moveTo(-12, 6); ctx.lineTo(12, 6);
           ctx.moveTo(-4, -12); ctx.lineTo(-4, 14); ctx.moveTo(5, -12); ctx.lineTo(5, 14); ctx.stroke();
         }
 
+      // --- NEW! UKIYO-E / STAMP JEPANG ---
       } else if (type.startsWith('uk_')) {
         if (type === 'uk_fuji') {
           ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(11, -13, 10, 0, Math.PI * 2); ctx.fill();
@@ -476,11 +489,12 @@ class PureGifEncoder {
           ctx.strokeStyle = ink; ctx.beginPath(); ctx.ellipse(0, -4, 12, 7, 0, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(-4, -4, 2.5, 0, Math.PI * 2); ctx.arc(4, -4, 2.5, 0, Math.PI * 2); ctx.fill();
         } else {
-
+          // Fan / Sun / Koi
           ctx.beginPath(); ctx.moveTo(0, 20); ctx.arc(0, 20, 32, Math.PI * 1.18, Math.PI * 1.82); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, 2, 7, 0, Math.PI * 2); ctx.fill();
         }
 
+      // --- NEW! KOSMIK ASTRO ---
       } else if (type.startsWith('cos_')) {
         ctx.lineWidth = 3.2;
         if (type === 'cos_saturn') {
@@ -501,13 +515,14 @@ class PureGifEncoder {
           ctx.beginPath(); ctx.moveTo(-22, 18); ctx.lineTo(4, -6); ctx.moveTo(-14, 22); ctx.lineTo(8, 0); ctx.stroke();
           ctx.strokeStyle = ink; ctx.beginPath(); ctx.arc(10, -8, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         } else {
-
+          // Polaris / Galaxy / Orbit
           ctx.beginPath();
           ctx.moveTo(0, -25); ctx.quadraticCurveTo(0, 0, 25, 0); ctx.quadraticCurveTo(0, 0, 0, 25);
           ctx.quadraticCurveTo(0, 0, -25, 0); ctx.quadraticCurveTo(0, 0, 0, -25); ctx.fill(); ctx.stroke();
           ctx.strokeStyle = accent; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.stroke();
         }
 
+      // --- NEW! Y2K ACID ---
       } else if (type.startsWith('y2k_')) {
         ctx.lineWidth = 3.4;
         if (type === 'y2k_globe') {
@@ -528,12 +543,13 @@ class PureGifEncoder {
           ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(-7, -5, 2.6, 5, 0, 0, Math.PI * 2); ctx.ellipse(7, -5, 2.6, 5, 0, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(0, 2, 11, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
         } else {
-
+          // Orbit / Butterfly / Heart
           ctx.beginPath(); ctx.ellipse(0, 0, 26, 10, -0.5, 0, Math.PI * 2); ctx.stroke();
           ctx.beginPath(); ctx.ellipse(0, 0, 26, 10, 0.5, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }
 
+      // --- POP STICKER ---
       } else if (type.startsWith('pop_')) {
         const drawPop = (dx, dy, fillCol, doStroke) => {
           ctx.save(); ctx.translate(dx, dy); ctx.fillStyle = fillCol; ctx.strokeStyle = ink; ctx.lineWidth = 4.2;
@@ -553,6 +569,7 @@ class PureGifEncoder {
         drawPop(4, 4, accent, false); drawPop(0, 0, bg, true);
         if (type === 'pop_tape') { ctx.beginPath(); ctx.arc(-10, 0, 5, 0, Math.PI * 2); ctx.arc(10, 0, 5, 0, Math.PI * 2); ctx.stroke(); }
 
+      // --- BOTANICAL ---
       } else if (type.startsWith('bot_')) {
         ctx.lineWidth = 3.4;
         if (type === 'bot_monstera') {
@@ -572,6 +589,7 @@ class PureGifEncoder {
           [[-12, 6, -0.6], [12, 6, 0.6], [-11, -8, -0.5], [11, -8, 0.5]].forEach(([lx, ly, ang]) => { ctx.beginPath(); ctx.ellipse(lx, ly, 11, 5, ang, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
         }
 
+      // --- BATIK NUSANTARA ---
       } else if (type.startsWith('btk_')) {
         ctx.lineWidth = 3.4;
         if (type === 'btk_gunungan') {
@@ -586,6 +604,7 @@ class PureGifEncoder {
           ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }
 
+      // --- CYBER BLUEPRINT ---
       } else if (type.startsWith('bp_')) {
         ctx.lineWidth = 2.8;
         if (type === 'bp_chip') {
@@ -896,6 +915,9 @@ class PureGifEncoder {
       ctx.restore();
     }
 
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
     const state = {
       preset: 'url',
       url: 'https://example.com',
@@ -916,6 +938,7 @@ class PureGifEncoder {
       accent: '#3b82f6',
       guardStrength: 0.84,
       animMode: 'goresan',
+      qrShape: 'love',
       viewMode: 'canvas',
       toolMode: 'select',
       brushSize: 10,
@@ -944,6 +967,9 @@ class PureGifEncoder {
     qrRenderCanvas.width = 600; qrRenderCanvas.height = 600;
     const qrCtx = qrRenderCanvas.getContext('2d', { willReadFrequently: true });
 
+    // =========================================================================
+    // 5. QR MATRIX & THEME-AWARE AUTO-PACKING
+    // =========================================================================
     function getPayload() {
       if (state.preset === 'url') return state.url.trim() || 'https://example.com';
       if (state.preset === 'wifi') return `WIFI:T:WPA;S:${state.wifiSsid};P:${state.wifiPass};;`;
@@ -990,13 +1016,21 @@ class PureGifEncoder {
       const hasBanner = state.bannerText.trim().length > 0;
       const slots = hasBanner
         ? [
-            { x: 248, y: 120, size: 46 },
-            { x: 472, y: 290, size: 44 }
+            { x: 246, y: 116, size: 72 },
+            { x: 356, y: 116, size: 72 },
+            { x: 118, y: 350, size: 72 },
+            { x: 266, y: 358, size: 74 },
+            { x: 248, y: 484, size: 72 },
+            { x: 480, y: 350, size: 70 }
           ]
         : [
-            { x: 248, y: 120, size: 46 },
-            { x: 472, y: 290, size: 44 },
-            { x: 252, y: 478, size: 46 }
+            { x: 246, y: 116, size: 74 },
+            { x: 356, y: 116, size: 74 },
+            { x: 120, y: 256, size: 74 },
+            { x: 298, y: 268, size: 76 },
+            { x: 476, y: 256, size: 72 },
+            { x: 124, y: 368, size: 72 },
+            { x: 250, y: 480, size: 74 }
           ];
 
       const uprightStyles = new Set(['pixel', 'blueprint', 'ukiyoe', 'vintage']);
@@ -1013,6 +1047,9 @@ class PureGifEncoder {
       updateSelectedUI();
     }
 
+    // =========================================================================
+    // 6. 10-ENGINE PURE-ART QR RENDERER
+    // =========================================================================
     function drawMicroGlyph(ctx, style, cx, cy, cell, ink, accent, seed) {
       ctx.save(); ctx.translate(cx, cy);
       ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineCap = 'round';
@@ -1094,10 +1131,10 @@ class PureGifEncoder {
       ctx.restore();
     }
 
-    function renderQrToContext(targetCtx, size, phase = 0, includeSelectionUI = false, progressLimit = 1.0) {
+    function renderCoreSquareQr(targetCtx, size, phase = 0, includeSelectionUI = false, progressLimit = 1.0) {
       if (!state.qrMatrix) rebuildQrMatrix();
       const n = state.qrCount, mat = state.qrMatrix;
-      const scale = size / 600, margin = 54 * scale, qrSize = size - margin * 2, cell = qrSize / n;
+      const scale = size / 600, margin = 42 * scale, qrSize = size - margin * 2, cell = qrSize / n;
 
       targetCtx.save();
       targetCtx.fillStyle = state.bg;
@@ -1270,16 +1307,14 @@ class PureGifEncoder {
       };
 
       const hasBanner = state.bannerText.trim().length > 0;
-      const bannerH = hasBanner ? size * 0.086 : 0;
-      const bannerW = hasBanner ? Math.min(qrSize * 0.44, Math.max(size * 0.24, state.bannerText.trim().length * 16 * scale + 28 * scale)) : 0;
-      const bannerLeft = (size - bannerW) / 2, bannerRight = (size + bannerW) / 2;
-      const bannerCenterY = size * 0.5;
+      const bannerH = hasBanner ? size * 0.112 : 0;
+      const bannerCenterY = size * 0.43;
       const bannerTop = bannerCenterY - bannerH / 2, bannerBot = bannerCenterY + bannerH / 2;
-      const inBannerBand = (px, py) => hasBanner && px > (bannerLeft - cell * 0.2) && px < (bannerRight + cell * 0.2) && py > (bannerTop - cell * 0.2) && py < (bannerBot + cell * 0.2);
+      const inBannerBand = (py) => hasBanner && py > (bannerTop - cell * 0.25) && py < (bannerBot + cell * 0.25);
 
       const coveredBySticker = Array.from({ length: n }, () => Array(n).fill(null));
       for (const st of state.stickers) {
-        const sx = st.x * scale, sy = st.y * scale, rad = st.size * 0.44 * scale;
+        const sx = st.x * scale, sy = st.y * scale, rad = st.size * 0.52 * scale;
         for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
           if (isFinderZone(r, c, n) || isAlignmentZone(r, c, n)) continue;
           const cx = margin + (c + 0.5) * cell, cy = margin + (r + 0.5) * cell;
@@ -1287,6 +1322,7 @@ class PureGifEncoder {
         }
       }
 
+      // Phase 1 of Goresan: Faint pencil construction guides (sketsa tipis)
       if (isGoresanActive && gT < 0.52) {
         const pencilIn = clamp01(gT / 0.14);
         const pencilOut = clamp01(1 - (gT - 0.24) / 0.26);
@@ -1325,10 +1361,10 @@ class PureGifEncoder {
         const fx = margin + sc * cell, fy = margin + sr * cell, fw = 7 * cell;
         targetCtx.fillStyle = state.bg;
         targetCtx.fillRect(fx - cell * 0.4, fy - cell * 0.4, fw + cell * 0.8, fw + cell * 0.8);
-        const rad = (state.artStyle === 'pixel' || state.artStyle === 'blueprint') ? 0 : cell * 0.45;
+        const rad = (state.artStyle === 'pixel' || state.artStyle === 'blueprint') ? 0 : cell * 1.1;
         targetCtx.save();
         if (['blueprint', 'cosmic', 'synthwave'].includes(state.artStyle)) { targetCtx.shadowColor = state.ink; targetCtx.shadowBlur = 9 * scale; }
-        targetCtx.strokeStyle = state.ink; targetCtx.lineWidth = cell; targetCtx.lineCap = 'square';
+        targetCtx.strokeStyle = state.ink; targetCtx.lineWidth = cell * 1.04; targetCtx.lineCap = 'round';
         const perim = (fw - cell) * 4;
         if (fp < 0.99) targetCtx.setLineDash([perim * fp, perim]);
         targetCtx.beginPath(); targetCtx.roundRect(fx + cell * 0.5, fy + cell * 0.5, fw - cell, fw - cell, rad); targetCtx.stroke();
@@ -1337,8 +1373,9 @@ class PureGifEncoder {
         if (innerP > 0.01) {
           const fPulse = anim === 'joget' ? (1 + Math.abs(Math.sin(t2pi * 2)) * 0.11) : (anim === 'kenyal' ? (1 + Math.sin(t2pi) * 0.06) : 1);
           const fCx = fx + 3.5 * cell, fCy = fy + 3.5 * cell, fInner = 3 * cell * fPulse * innerP;
-          targetCtx.fillStyle = state.ink;
-          targetCtx.beginPath(); targetCtx.roundRect(fCx - fInner / 2, fCy - fInner / 2, fInner, fInner, rad * 0.4); targetCtx.fill();
+          targetCtx.fillStyle = (['pop', 'batik', 'ukiyoe', 'y2k', 'kawaii', 'arcade', 'street', 'synthwave'].includes(state.artStyle)) ? state.accent : state.ink;
+          targetCtx.beginPath(); targetCtx.roundRect(fCx - fInner / 2, fCy - fInner / 2, fInner, fInner, rad * 0.5); targetCtx.fill();
+          if (state.artStyle === 'pop' || state.artStyle === 'y2k') { targetCtx.strokeStyle = state.ink; targetCtx.lineWidth = 2.4 * scale; targetCtx.stroke(); }
         }
         targetCtx.restore();
       };
@@ -1352,13 +1389,24 @@ class PureGifEncoder {
           targetCtx.save();
           targetCtx.fillStyle = state.bg; targetCtx.fillRect(ax - cell * 0.3, ay - cell * 0.3, aw + cell * 0.6, aw + cell * 0.6);
           targetCtx.strokeStyle = state.ink; targetCtx.lineWidth = cell * 0.96; targetCtx.lineCap = 'round';
-          const rAlign = state.artStyle === 'pixel' ? 0 : cell * 0.3;
+          const rAlign = state.artStyle === 'pixel' ? 0 : cell * 0.55;
           const aPerim = (aw - cell) * 4;
           if (ap < 0.99) targetCtx.setLineDash([aPerim * ap, aPerim]);
           targetCtx.beginPath(); targetCtx.roundRect(ax + cell * 0.5, ay + cell * 0.5, aw - cell, aw - cell, rAlign); targetCtx.stroke();
           targetCtx.setLineDash([]);
           if (ap > 0.45) {
-            targetCtx.fillStyle = state.ink; targetCtx.beginPath(); targetCtx.arc(ax + aw / 2, ay + aw / 2, cell * 0.52 * clamp01((ap - 0.45) / 0.35), 0, Math.PI * 2); targetCtx.fill();
+            targetCtx.fillStyle = state.ink; targetCtx.beginPath(); targetCtx.arc(ax + aw / 2, ay + aw / 2, cell * 0.54 * clamp01((ap - 0.45) / 0.35), 0, Math.PI * 2); targetCtx.fill();
+          }
+          const pinP = clamp01((ap - 0.55) / 0.45);
+          if (pinP > 0.01) {
+            targetCtx.lineCap = 'round'; targetCtx.lineWidth = Math.max(2, cell * 0.28);
+            for (let i = 0; i < 4; i++) {
+              const off = (i + 0.5) * (aw / 4), len = cell * 0.52 * pinP;
+              targetCtx.beginPath(); targetCtx.moveTo(ax + off, ay - cell * 0.22); targetCtx.lineTo(ax + off, ay - cell * 0.22 - len); targetCtx.stroke();
+              targetCtx.beginPath(); targetCtx.moveTo(ax + off, ay + aw + cell * 0.22); targetCtx.lineTo(ax + off, ay + aw + cell * 0.22 + len); targetCtx.stroke();
+              targetCtx.beginPath(); targetCtx.moveTo(ax - cell * 0.22, ay + off); targetCtx.lineTo(ax - cell * 0.22 - len, ay + off); targetCtx.stroke();
+              targetCtx.beginPath(); targetCtx.moveTo(ax + aw + cell * 0.22, ay + off); targetCtx.lineTo(ax + aw + cell * 0.22 + len, ay + off); targetCtx.stroke();
+            }
           }
           targetCtx.restore();
         }
@@ -1368,7 +1416,7 @@ class PureGifEncoder {
       const isFreeDark = (r, c) =>
         r >= 0 && r < n && c >= 0 && c < n && mat[r][c] && !visited[r][c] &&
         !isFinderZone(r, c, n) && !isAlignmentZone(r, c, n) && !coveredBySticker[r][c] &&
-        !inBannerBand(margin + (c + 0.5) * cell, margin + (r + 0.5) * cell);
+        !inBannerBand(margin + (r + 0.5) * cell);
 
       const lineConnectStyles = new Set(['doodle', 'kawaii', 'cafe', 'blueprint', 'botanical', 'cosmic', 'outdoor', 'lofi']);
       const totalCells = n * n;
@@ -1388,21 +1436,15 @@ class PureGifEncoder {
           pts.forEach(([pr, pc]) => { visited[pr][pc] = true; });
           targetCtx.save();
           targetCtx.strokeStyle = state.ink;
-          targetCtx.lineWidth = cell * (state.artStyle === 'blueprint' || state.artStyle === 'cosmic' ? 0.52 : 0.58);
+          targetCtx.lineWidth = cell * (state.artStyle === 'blueprint' || state.artStyle === 'cosmic' ? 0.34 : 0.44);
           targetCtx.lineCap = 'round';
           targetCtx.beginPath();
           pts.forEach(([pr, pc], idx) => {
             const px = margin + (pc + 0.5) * cell;
-            const py = margin + (pr + 0.5) * cell + (state.artStyle === 'blueprint' ? 0 : Math.sin(idx * 2.1 + seed) * cell * 0.08);
+            const py = margin + (pr + 0.5) * cell + (state.artStyle === 'blueprint' ? 0 : Math.sin(idx * 2.1 + seed) * cell * 0.16);
             if (idx === 0) targetCtx.moveTo(px, py); else targetCtx.lineTo(px, py);
           });
           targetCtx.stroke();
-          targetCtx.fillStyle = state.ink;
-          pts.forEach(([pr, pc]) => {
-            targetCtx.beginPath();
-            targetCtx.arc(margin + (pc + 0.5) * cell, margin + (pr + 0.5) * cell, cell * 0.28, 0, Math.PI * 2);
-            targetCtx.fill();
-          });
           if (state.artStyle === 'doodle' && pts.length >= 3 && seededRand(seed) > 0.62) {
             const last = pts[pts.length - 1], lx = margin + (last[1] + 0.5) * cell, ly = margin + (last[0] + 0.5) * cell;
             targetCtx.beginPath(); targetCtx.moveTo(lx - cell * 0.35, ly - cell * 0.32); targetCtx.lineTo(lx + cell * 0.12, ly); targetCtx.lineTo(lx - cell * 0.35, ly + cell * 0.32); targetCtx.stroke();
@@ -1411,10 +1453,6 @@ class PureGifEncoder {
         } else {
           visited[r][c] = true;
           drawMicroGlyph(targetCtx, state.artStyle, cx, cy, cell, state.ink, state.accent, seed);
-          targetCtx.fillStyle = state.ink;
-          targetCtx.beginPath();
-          targetCtx.arc(cx, cy, cell * 0.24, 0, Math.PI * 2);
-          targetCtx.fill();
         }
       }
 
@@ -1538,7 +1576,7 @@ class PureGifEncoder {
         for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
           if (isFinderZone(r, c, n) || isAlignmentZone(r, c, n) || coveredBySticker[r][c]) continue;
           const cx = margin + (c + 0.5) * cell, cy = margin + (r + 0.5) * cell;
-          if (inBannerBand(cx, cy)) continue;
+          if (inBannerBand(cy)) continue;
           let touched = false;
           for (let si = 0; si < overStrokes.length && !touched; si++) {
             const st = overStrokes[si];
@@ -1578,7 +1616,7 @@ class PureGifEncoder {
 
       if (hasBanner && (isGoresanActive ? gT >= 0.35 : (anim === 'letup' ? phase >= 0.15 : true))) {
         targetCtx.fillStyle = state.bg;
-        targetCtx.beginPath(); targetCtx.roundRect(bannerLeft, bannerTop, bannerW, bannerH, 14 * scale); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.roundRect(margin + 6 * scale, bannerTop, qrSize - 12 * scale, bannerH, 16 * scale); targetCtx.fill();
 
         let fontFamily = "'Caveat', cursive";
         if (['pop', 'batik', 'ukiyoe', 'y2k', 'street', 'manga', 'vintage'].includes(state.artStyle)) fontFamily = "'Space Grotesk', sans-serif";
@@ -1588,7 +1626,7 @@ class PureGifEncoder {
         targetCtx.font = `700 ${fontSize}px ${fontFamily}`;
         targetCtx.fillStyle = state.ink; targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'middle';
 
-        const maxW = bannerW - 18 * scale;
+        const maxW = qrSize - 28 * scale;
         const measured = targetCtx.measureText(state.bannerText).width;
         const finalSize = measured > maxW ? fontSize * (maxW / measured) : fontSize;
         targetCtx.font = `700 ${finalSize}px ${fontFamily}`;
@@ -1650,6 +1688,169 @@ class PureGifEncoder {
       targetCtx.restore();
     }
 
+    const shapeInnerCanvas = document.createElement('canvas');
+    const shapeInnerCtx = shapeInnerCanvas.getContext('2d');
+
+    function traceHeartPath(c, cx, cy, s) {
+      c.beginPath();
+      c.moveTo(cx, cy + s * 0.45);
+      c.bezierCurveTo(
+        cx - s * 0.56, cy + s * 0.12,
+        cx - s * 0.58, cy - s * 0.36,
+        cx - s * 0.25, cy - s * 0.46
+      );
+      c.bezierCurveTo(
+        cx - s * 0.08, cy - s * 0.51,
+        cx, cy - s * 0.36,
+        cx, cy - s * 0.25
+      );
+      c.bezierCurveTo(
+        cx, cy - s * 0.36,
+        cx + s * 0.08, cy - s * 0.51,
+        cx + s * 0.25, cy - s * 0.46
+      );
+      c.bezierCurveTo(
+        cx + s * 0.58, cy - s * 0.36,
+        cx + s * 0.56, cy + s * 0.12,
+        cx, cy + s * 0.45
+      );
+      c.closePath();
+    }
+
+    function traceArchPath(c, x, y, w, h) {
+      const r = w / 2;
+      c.beginPath();
+      c.moveTo(x, y + h);
+      c.lineTo(x, y + r);
+      c.arc(x + r, y + r, r, Math.PI, 0, false);
+      c.lineTo(x + w, y + h);
+      c.closePath();
+    }
+
+    function renderQrToContext(targetCtx, size, phase = 0, includeSelectionUI = false, progressLimit = 1.0) {
+      const shape = state.qrShape || 'square';
+      if (shape === 'square') {
+        renderCoreSquareQr(targetCtx, size, phase, includeSelectionUI, progressLimit);
+        return;
+      }
+
+      const scale = size / 600;
+      targetCtx.save();
+      targetCtx.fillStyle = state.bg;
+      targetCtx.fillRect(0, 0, size, size);
+
+      // Clip to silhouette and populate decorative style-matched micro-glyphs around the QR quiet zone
+      targetCtx.save();
+      if (shape === 'love') {
+        traceHeartPath(targetCtx, size * 0.5, size * 0.53, size * 0.92);
+      } else if (shape === 'circle') {
+        targetCtx.beginPath();
+        targetCtx.arc(size * 0.5, size * 0.5, size * 0.465, 0, Math.PI * 2);
+      } else {
+        traceArchPath(targetCtx, size * 0.075, size * 0.045, size * 0.85, size * 0.91);
+      }
+      targetCtx.clip();
+
+      // Subtle tint inside silhouette so non-square form pops cleanly
+      targetCtx.fillStyle = state.bg;
+      targetCtx.fillRect(0, 0, size, size);
+      targetCtx.fillStyle = state.accent + '10';
+      targetCtx.fillRect(0, 0, size, size);
+
+      // Fill silhouette lobes/margins with style-matched micro-glyphs
+      const step = 20 * scale;
+      const gReveal = (state.animMode === 'goresan' && phase > 0) ? Math.min(1, phase / 0.72) : progressLimit;
+      const innerScale = shape === 'love' ? 0.62 : (shape === 'circle' ? 0.67 : 0.74);
+      const innerCx = size * 0.5;
+      const innerCy = shape === 'love' ? size * 0.545 : (shape === 'arch' ? size * 0.57 : size * 0.5);
+      const innerHalf = (size * innerScale) * 0.51;
+
+      for (let gy = step * 0.7; gy < size - step * 0.5; gy += step) {
+        for (let gx = step * 0.7; gx < size - step * 0.5; gx += step) {
+          const seed = Math.round(gx * 7 + gy * 13 + state.doodleSeed * 31);
+          if (seededRand(seed) > 0.58) continue;
+          if (gReveal < 0.99 && seededRand(seed + 5) > gReveal) continue;
+
+          // Keep inner QR quiet-zone completely clear of decorative glyphs
+          const dx = gx - innerCx, dy = gy - innerCy;
+          if (shape === 'love') {
+            const c45 = Math.SQRT1_2;
+            const rx = dx * c45 + dy * c45;
+            const ry = -dx * c45 + dy * c45;
+            if (Math.abs(rx) < innerHalf && Math.abs(ry) < innerHalf) continue;
+          } else {
+            if (Math.abs(dx) < innerHalf && Math.abs(dy) < innerHalf) continue;
+          }
+
+          const jx = (seededRand(seed + 11) - 0.5) * 4 * scale;
+          const jy = (seededRand(seed + 17) - 0.5) * 4 * scale;
+          const col = seededRand(seed + 23) < 0.36 ? state.accent : state.ink;
+          drawMicroGlyph(targetCtx, shape === 'love' && seededRand(seed + 29) < 0.45 ? 'doodle' : state.artStyle, gx + jx, gy + jy, step * 0.78, col, state.accent, seed);
+        }
+      }
+      targetCtx.restore();
+
+      // Render real scannable QR onto reusable offscreen buffer
+      const innerSize = Math.max(120, Math.round(size * innerScale));
+      if (shapeInnerCanvas.width !== innerSize || shapeInnerCanvas.height !== innerSize) {
+        shapeInnerCanvas.width = innerSize;
+        shapeInnerCanvas.height = innerSize;
+      }
+      shapeInnerCtx.clearRect(0, 0, innerSize, innerSize);
+      renderCoreSquareQr(shapeInnerCtx, innerSize, phase, includeSelectionUI, progressLimit);
+
+      targetCtx.save();
+      targetCtx.translate(innerCx, innerCy);
+      if (shape === 'love') targetCtx.rotate(-Math.PI / 4);
+      // Clean rounded quiet-zone backing card so scanners lock instantaneously
+      targetCtx.fillStyle = state.bg;
+      targetCtx.beginPath();
+      targetCtx.roundRect(-innerSize / 2, -innerSize / 2, innerSize, innerSize, 14 * scale);
+      targetCtx.fill();
+      targetCtx.drawImage(shapeInnerCanvas, -innerSize / 2, -innerSize / 2, innerSize, innerSize);
+      targetCtx.restore();
+
+      // Crisp double-line silhouette border
+      targetCtx.save();
+      targetCtx.strokeStyle = state.ink;
+      targetCtx.lineWidth = 4.2 * scale;
+      targetCtx.lineJoin = 'round';
+      targetCtx.lineCap = 'round';
+      if (shape === 'love') {
+        traceHeartPath(targetCtx, size * 0.5, size * 0.53, size * 0.92);
+        targetCtx.stroke();
+        targetCtx.strokeStyle = state.accent;
+        targetCtx.lineWidth = 2.0 * scale;
+        targetCtx.setLineDash([7 * scale, 6 * scale]);
+        traceHeartPath(targetCtx, size * 0.5, size * 0.53, size * 0.875);
+        targetCtx.stroke();
+      } else if (shape === 'circle') {
+        targetCtx.beginPath();
+        targetCtx.arc(size * 0.5, size * 0.5, size * 0.465, 0, Math.PI * 2);
+        targetCtx.stroke();
+        targetCtx.strokeStyle = state.accent;
+        targetCtx.lineWidth = 2.0 * scale;
+        targetCtx.setLineDash([7 * scale, 6 * scale]);
+        targetCtx.beginPath();
+        targetCtx.arc(size * 0.5, size * 0.5, size * 0.442, 0, Math.PI * 2);
+        targetCtx.stroke();
+      } else {
+        traceArchPath(targetCtx, size * 0.075, size * 0.045, size * 0.85, size * 0.91);
+        targetCtx.stroke();
+        targetCtx.strokeStyle = state.accent;
+        targetCtx.lineWidth = 2.0 * scale;
+        targetCtx.setLineDash([7 * scale, 6 * scale]);
+        traceArchPath(targetCtx, size * 0.095, size * 0.065, size * 0.81, size * 0.87);
+        targetCtx.stroke();
+      }
+      targetCtx.restore();
+
+      targetCtx.restore();
+    }
+
+    // =========================================================================
+    // 7. MOCKUPS & STAGE RENDER
+    // =========================================================================
     function renderStage(phase = 0) {
       renderQrToContext(qrCtx, 600, phase, state.viewMode === 'canvas', replayProgress);
       if (state.viewMode === 'canvas') { ctx.clearRect(0, 0, 600, 600); ctx.drawImage(qrRenderCanvas, 0, 0); return; }
@@ -1686,6 +1887,9 @@ class PureGifEncoder {
       ctx.restore();
     }
 
+    // =========================================================================
+    // 8. LIVE SCANNABILITY VALIDATOR
+    // =========================================================================
     function scheduleScanValidation() {
       const badge = document.getElementById('scanLedBadge');
       const txt = document.getElementById('scanLedText');
@@ -1709,12 +1913,15 @@ class PureGifEncoder {
       const expected = getPayload();
       const results = [];
 
+      // 1. Kondisi Tajam (600px)
       results.push({ label: 'Tajam', ok: testCanvasDecode(qrRenderCanvas, expected) });
 
+      // 2. Kondisi Jarak Jauh / Kecil (210px)
       const cSmall = document.createElement('canvas'); cSmall.width = 210; cSmall.height = 210;
       cSmall.getContext('2d').drawImage(qrRenderCanvas, 0, 0, 210, 210);
       results.push({ label: 'Kecil', ok: testCanvasDecode(cSmall, expected) });
 
+      // 3. Kondisi Kabur / Goyang (320px + blur)
       const cBlur = document.createElement('canvas'); cBlur.width = 320; cBlur.height = 320;
       const bCtx = cBlur.getContext('2d');
       bCtx.fillStyle = state.bg; bCtx.fillRect(0, 0, 320, 320);
@@ -1723,6 +1930,7 @@ class PureGifEncoder {
       bCtx.filter = 'none';
       results.push({ label: 'Blur', ok: testCanvasDecode(cBlur, expected) });
 
+      // 4. Kondisi Kontras Pudar (320px + wash)
       const cFade = document.createElement('canvas'); cFade.width = 320; cFade.height = 320;
       const fCtx = cFade.getContext('2d');
       fCtx.drawImage(qrRenderCanvas, 0, 0, 320, 320);
@@ -1741,13 +1949,11 @@ class PureGifEncoder {
       badge.classList.remove('checking');
       if (audit.passed) {
         badge.classList.remove('warn');
-        badge.style.display = '';
         txt.textContent = `${audit.score}/4 SCAN OK`;
         fixBtn.style.display = 'none';
       } else {
         badge.classList.add('warn');
-        txt.textContent = '';
-        badge.style.display = 'none';
+        txt.textContent = `${audit.score}/4 PERLU FIX`;
         fixBtn.style.display = 'inline-block';
       }
       if (stressMode) {
@@ -1757,6 +1963,9 @@ class PureGifEncoder {
       return audit.passed;
     }
 
+    // =========================================================================
+    // 9. EXPORTS (PNG HD, SVG VECTOR, ANIMATED GIF)
+    // =========================================================================
     function exportPngHd() {
       const c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
       renderQrToContext(c.getContext('2d'), 1080, 0, false, 1.0);
@@ -1810,6 +2019,9 @@ class PureGifEncoder {
       setTimeout(() => wrap.classList.remove('show'), 2200);
     }
 
+    // =========================================================================
+    // 10. STYLE SWITCHING, GALLERY MODAL & WORKBENCH WIRING
+    // =========================================================================
     let artSkelTimer = null, catSkelTimer = null, galSkelTimer = null;
     function showArtboardSkeleton(caption = 'Menyiapkan Kanvas...', ms = 240, onDone = null) {
       const ov = document.getElementById('skeletonOverlay');
@@ -1999,9 +2211,24 @@ class PureGifEncoder {
       replayRafId = requestAnimationFrame(step);
     }
 
+    // Canvas pointer drag & draw
     function getCanvasPt(e) {
       const rect = canvas.getBoundingClientRect();
-      return { x: ((e.clientX - rect.left) / rect.width) * 600, y: ((e.clientY - rect.top) / rect.height) * 600 };
+      const x = ((e.clientX - rect.left) / rect.width) * 600;
+      const y = ((e.clientY - rect.top) / rect.height) * 600;
+      const shape = state.qrShape || 'square';
+      if (shape === 'square') return { x, y };
+      const innerScale = shape === 'love' ? 0.62 : (shape === 'circle' ? 0.67 : 0.74);
+      const cx = 300;
+      const cy = shape === 'love' ? 600 * 0.545 : (shape === 'arch' ? 600 * 0.57 : 300);
+      const dx = x - cx, dy = y - cy;
+      if (shape === 'love') {
+        const c45 = Math.SQRT1_2;
+        const rx = dx * c45 - dy * c45;
+        const ry = dx * c45 + dy * c45;
+        return { x: rx / innerScale + 300, y: ry / innerScale + 300 };
+      }
+      return { x: dx / innerScale + 300, y: dy / innerScale + 300 };
     }
     canvas.addEventListener('pointerdown', (e) => {
       if (state.viewMode !== 'canvas') return;
@@ -2059,6 +2286,7 @@ class PureGifEncoder {
       canvas.style.cursor = state.toolMode === 'draw' ? 'crosshair' : 'grab'; scheduleScanValidation();
     });
 
+    // Modal triggers
     const openGallery = () => { document.getElementById('galleryModal').classList.add('open'); buildStyleGalleryWithSkeleton(); };
     document.getElementById('btnOpenGallery').addEventListener('click', openGallery);
     document.getElementById('btnSidebarGallery').addEventListener('click', openGallery);
@@ -2084,6 +2312,7 @@ class PureGifEncoder {
     document.getElementById('btnCloseExport').addEventListener('click', () => document.getElementById('exportModal').classList.remove('open'));
     document.getElementById('exportModal').addEventListener('click', (e) => { if (e.target.id === 'exportModal') e.target.classList.remove('open'); });
 
+    // Left rail & dock
     document.getElementById('btnShuffle').addEventListener('click', () => { autoPackThemedArtwork(true); triggerReplay(); scheduleScanValidation(); });
     document.getElementById('btnBackShuffle').addEventListener('click', () => {
       const prev = state.shuffleHistory.pop(); if (!prev) return;
@@ -2104,6 +2333,7 @@ class PureGifEncoder {
       if (state.animMode === 'goresan') { skipReplay(); triggerReplay(); } else { skipReplay(); renderStage(0); }
     }));
 
+    // Presets & inputs
     function calcCrc16Ccitt(str) {
       let crc = 0xFFFF;
       for (let i = 0; i < str.length; i++) {
@@ -2327,11 +2557,20 @@ class PureGifEncoder {
       rebuildQrMatrix(); renderStage(0); scheduleScanValidation();
     });
     document.getElementById('inputBannerText').addEventListener('input', (e) => { state.bannerText = e.target.value; renderStage(0); scheduleScanValidation(); });
+    document.querySelectorAll('#shapeGroup .seg-btn').forEach(b => b.addEventListener('click', () => {
+      state.qrShape = b.dataset.shape;
+      document.querySelectorAll('#shapeGroup .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.shape === state.qrShape));
+      renderStage(0);
+      if (state.animMode === 'goresan') triggerReplay();
+      scheduleScanValidation();
+    }));
+
     document.getElementById('btnClearBanner').addEventListener('click', () => {
       document.getElementById('inputBannerText').value = ''; state.bannerText = '';
       autoPackThemedArtwork(false); renderStage(0); scheduleScanValidation();
     });
 
+    // Element & brush controls
     document.getElementById('btnClearStickers').addEventListener('click', () => { state.stickers = []; state.selectedStickerId = null; updateSelectedUI(); renderStage(0); scheduleScanValidation(); });
     document.getElementById('rangeStickerSize').addEventListener('input', (e) => { const st = state.stickers.find(s => s.id === state.selectedStickerId); if (st) { st.size = Number(e.target.value); renderStage(0); scheduleScanValidation(); } });
     document.getElementById('rangeStickerRot').addEventListener('input', (e) => { const st = state.stickers.find(s => s.id === state.selectedStickerId); if (st) { st.rot = Number(e.target.value); renderStage(0); scheduleScanValidation(); } });
@@ -2414,6 +2653,7 @@ class PureGifEncoder {
       state.strokes = []; state.strokeRedo = []; renderStage(0); scheduleScanValidation();
     });
 
+    // Validation & Exports
     document.getElementById('btnStressTest').addEventListener('click', () => validateScannability(true));
     document.getElementById('btnAutoFix').addEventListener('click', () => {
       let bestScore = -1, bestStickers = null;
@@ -2441,7 +2681,7 @@ class PureGifEncoder {
       for (let y = 24; y < 630; y += 22) for (let x = 24; x < 1200; x += 22) {
         octx.beginPath(); octx.arc(x, y, 1.3, 0, Math.PI * 2); octx.fill();
       }
-
+      // Left editorial typography block
       octx.fillStyle = '#1c1917';
       octx.beginPath(); octx.roundRect(68, 74, 52, 52, 10); octx.fill();
       octx.fillStyle = '#faf9f5'; octx.font = "700 22px 'JetBrains Mono', monospace";
@@ -2477,6 +2717,7 @@ class PureGifEncoder {
       const liveHost = (window.location && window.location.host && !window.location.host.includes('unused')) ? window.location.host : 'QRdoodle';
       octx.fillText(liveHost, 68, 560);
 
+      // Right framed QR showcase card
       const qrBox = document.createElement('canvas'); qrBox.width = 470; qrBox.height = 470;
       renderQrToContext(qrBox.getContext('2d'), 470, 0, false, 1.0);
       octx.fillStyle = 'rgba(28,25,23,0.12)';
@@ -2561,6 +2802,7 @@ class PureGifEncoder {
     document.getElementById('btnExportOg').addEventListener('click', exportOgCard);
     document.getElementById('btnExportVideo').addEventListener('click', exportGoresanVideo);
 
+    // Pro Keyboard Shortcuts (ignore when typing in inputs)
     window.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (e.code === 'Space') { e.preventDefault(); autoPackThemedArtwork(true); triggerReplay(); scheduleScanValidation(); }

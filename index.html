@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f3f1ea" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23faf9f5' font-family='monospace' font-weight='700' font-size='28'%3EKQ%3C/text%3E%3C/svg%3E" />
 
+  <!-- Open Graph / Facebook / WhatsApp / LinkedIn / Discord -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="QRdoodle" />
   <meta property="og:locale" content="id_ID" />
@@ -19,6 +20,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Pratinjau QRdoodle dengan QR Code &amp; QRIS artistik bergaya ilustrasi dan animasi" />
 
+  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="QRdoodle - Studio QRIS Lukis, 18 Gaya &amp; Animasi" />
   <meta name="twitter:description" content="Studio QR Code artistik 18 gaya visual + 5 animasi kartun lucu, 100% bisa dipindai dan langsung ekspor ke PNG, SVG, atau GIF." />
@@ -33,6 +35,7 @@
 </head>
 <body class="is-booting">
 
+  <!-- MODERN ARCHITECTURAL STUDIO NAVBAR -->
   <header class="top-rail">
     <div class="brand-stamp">
       <span class="brand-mark" aria-hidden="true">
@@ -81,8 +84,9 @@
     </div>
   </header>
 
+  <!-- MAIN 3-ZONE PRINT STUDIO WORKBENCH -->
   <main class="workbench">
-
+    <!-- LEFT VERTICAL HARDWARE TOOLBELT -->
     <aside class="left-tool-rail" aria-label="Alat Kanvas">
       <button type="button" id="btnShuffle" class="rail-tool accent-key" title="Acak Komposisi (Spasi)">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
@@ -128,6 +132,7 @@
       </button>
     </aside>
 
+    <!-- CENTER DRAFTING MAT -->
     <section class="drafting-mat">
       <div class="print-frame-wrap">
         <span class="crop-mark cm-tl"></span>
@@ -151,6 +156,7 @@
         </div>
       </div>
 
+      <!-- Compact Hardware Dock -->
       <div class="bottom-dock">
         <div class="dock-group" id="inkChipGroup">
           <span class="dock-label">Tinta</span>
@@ -176,8 +182,9 @@
       </div>
     </section>
 
+    <!-- RIGHT FLAT ARCHITECTURAL INSPECTOR -->
     <aside class="right-inspector">
-
+      <!-- Section 1: QR Content -->
       <div class="insp-section">
         <div class="insp-header">
           <span>Muatan QR</span>
@@ -227,8 +234,21 @@
           </div>
           <input id="inputBannerText" class="arch-input" type="text" value="qrdoodle" maxlength="18" placeholder="Opsional (nama brand)" />
         </div>
+        <div>
+          <div class="insp-header" style="margin-bottom:5px;">
+            <span>Bentuk QR</span>
+            <span style="font-size:10px; color:var(--ink-muted); font-weight:600; text-transform:none;">tetap bisa di-scan</span>
+          </div>
+          <div class="seg-row seg-row-4" id="shapeGroup">
+            <button type="button" data-shape="love" class="seg-btn active">Love</button>
+            <button type="button" data-shape="square" class="seg-btn">Persegi</button>
+            <button type="button" data-shape="circle" class="seg-btn">Bulat</button>
+            <button type="button" data-shape="arch" class="seg-btn">Kubah</button>
+          </div>
+        </div>
       </div>
 
+      <!-- Section 2: Style Gallery Shortcut + Active Style Elements -->
       <div class="insp-section" style="flex:1;">
         <button type="button" id="btnSidebarGallery" class="quick-gallery-btn">
           <span>Jelajahi 18 Gaya Visual</span>
@@ -322,6 +342,7 @@
     </aside>
   </main>
 
+  <!-- MODAL 1: VISUAL STYLE GALLERY (10 Styles + Category Filters + Live Previews) -->
   <div id="galleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -341,6 +362,7 @@
     </div>
   </div>
 
+  <!-- MODAL 2: EXPORT STUDIO (PNG HD / SVG Vector / Animated GIF with Progress) -->
   <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
     <div class="modal-sheet" style="max-width:560px;">
       <div class="modal-head">
